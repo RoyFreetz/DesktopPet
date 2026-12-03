@@ -29,6 +29,16 @@
 > 工程默认关闭了 MSIX 签名（`AppxPackageSigningEnabled=false`），便于本地直接 F5 调试；
 > 如需打包分发，请在 Visual Studio 的「打包」向导中创建临时证书或正式证书。
 
+## Windows 7 / 8 / 8.1
+
+现有 WinUI 3 版本不支持 Windows 7、8 或 8.1，修改兼容模式或应用清单不能降低最低系统要求。
+
+可行的移植方向是另做不依赖 WinUI 3 或 MSIX 的 Win32 版，保留拖拽、散步、喂食和文本聊天；动作逻辑和语料可以与现代版共用。旧版语音需要另接 SAPI 并验证相应语言的识别引擎。该方案尚未实现、编译或通过实机验证。
+
+## 构建验证
+
+GitHub Actions 的 **Windows build** 在 Windows runner 上还原依赖并构建 `DesktopPet.sln` 的 `Debug | x64`。它不部署应用；窗口、拖拽、喂食、聊天和麦克风仍需在 Windows 上启动后验证。
+
 ## 目录结构
 
 ```

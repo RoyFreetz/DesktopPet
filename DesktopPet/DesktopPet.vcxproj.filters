@@ -37,19 +37,18 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Midl Include="App.idl" />
     <Midl Include="MainWindow.idl" />
   </ItemGroup>
   <ItemGroup>
-    <Page Include="App.xaml" />
+    <ApplicationDefinition Include="App.xaml" />
     <Page Include="MainWindow.xaml" />
   </ItemGroup>
   <ItemGroup>
     <AppxManifest Include="Package.appxmanifest" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="data\quotes.json">
+    <Content Include="data\quotes.json">
       <Filter>资源文件</Filter>
-    </None>
+    </Content>
   </ItemGroup>
 </Project>

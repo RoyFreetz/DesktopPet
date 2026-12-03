@@ -1,5 +1,6 @@
 # Pre-build helper: generates the app tile / splash PNGs into Images/.
 # Runs on the developer machine (PowerShell 5.1+, System.Drawing from .NET Framework).
+$ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 
 $dir = Join-Path $PSScriptRoot 'Images'

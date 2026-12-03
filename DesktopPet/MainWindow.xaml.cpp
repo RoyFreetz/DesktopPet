@@ -102,7 +102,7 @@ namespace winrt::DesktopPet::implementation
         }
         catch (...)
         {
-            m_quotes = nlohmann::json::parse(kDefaultQuotes);
+            m_quotes = nlohmann::json::parse(winrt::to_string(winrt::hstring{kDefaultQuotes}));
         }
         ShowBubble(Pick("greetings"));
     }
@@ -112,6 +112,10 @@ namespace winrt::DesktopPet::implementation
         try
         {
             auto const& arr = m_quotes.at(key);
+            if (!arr.is_array() || arr.empty())
+            {
+                return L"喵？";
+            }
             std::uniform_int_distribution<size_t> dist(0, arr.size() - 1);
             return std::wstring{ winrt::to_hstring(arr[dist(m_rng)].get<std::string>()).c_str() };
         }
@@ -143,6 +147,10 @@ namespace winrt::DesktopPet::implementation
                     if (text.find(kw.get<std::string>()) != std::string::npos)
                     {
                         auto const& answers = rule.at("answers");
+                        if (!answers.is_array() || answers.empty())
+                        {
+                            continue;
+                        }
                         std::uniform_int_distribution<size_t> dist(0, answers.size() - 1);
                         ShowBubble(std::wstring{
                             winrt::to_hstring(answers[dist(m_rng)].get<std::string>()).c_str() });
