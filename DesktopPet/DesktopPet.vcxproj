@@ -21,6 +21,7 @@
     <AppContainerApplication>false</AppContainerApplication>
     <AppxPackage>true</AppxPackage>
     <UseWinUI>true</UseWinUI>
+    <WebView2UseWinRT>true</WebView2UseWinRT>
     <EnableMsixTooling>true</EnableMsixTooling>
     <DesktopCompatible>true</DesktopCompatible>
     <VcpkgEnableManifest>true</VcpkgEnableManifest>
